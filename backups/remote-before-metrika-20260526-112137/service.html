@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сервис — STOLAB.KZ</title>
+<meta name="description" content="Сервис лабораторного оборудования в Казахстане: диагностика, ремонт, запуск и плановое техническое обслуживание.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#7e3fc7;
+    --green-dark:#6533a3;
+    --green-soft:#9962d8;
+    --green-pale:#f4f1f9;
+    --text:#1a1a2e;
+    --text-muted:#66667a;
+    --border:#e6e0ee;
+    --bg:#f7f6f8;
+    --white:#ffffff;
+    --shadow:0 14px 34px rgba(22,18,38,.05);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+
+  header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 6px 22px rgba(22,18,38,.04)}
+  .header-top{background:var(--green);padding:7px 0;font-size:12px;color:rgba(255,255,255,.88)}
+  .header-top-inner,.header-main,.breadcrumb,.hero-inner,.contacts-quick-inner,.section-inner,.contacts-inner,.footer-inner{max-width:1180px;margin:0 auto;padding:0 24px}
+  .header-top-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .header-top-contacts{display:flex;gap:24px;align-items:center}
+  .header-top a{color:rgba(255,255,255,.88);display:flex;align-items:center;gap:6px}
+  .header-top a:hover{color:#fff}
+  .header-main{display:flex;align-items:center;justify-content:space-between;height:74px;gap:28px}
+  .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .logo-mark{width:44px;height:44px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:1px}
+  .logo-text{display:flex;flex-direction:column;line-height:1.05}
+  .logo-text span:first-child{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--green)}
+  .logo-text span:last-child{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.55px}
+  nav{display:flex;align-items:center;gap:4px}
+  nav a{padding:8px 14px;border-radius:8px;font-size:14px;font-weight:700;color:var(--text);transition:all .2s}
+  nav a:hover{background:var(--green-pale);color:var(--green)}
+  nav a.active{background:var(--green-pale);color:var(--text)}
+  .header-cta{background:var(--green);color:#fff;border:none;border-radius:8px;padding:11px 20px;font:700 14px 'Manrope',sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+  .header-cta:hover{background:var(--green-dark)}
+
+  .breadcrumb{padding-top:16px;padding-bottom:16px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted)}
+  .breadcrumb a:hover{color:var(--green)}
+  .breadcrumb .sep{opacity:.45}
+  .breadcrumb .current{color:var(--green);font-weight:700}
+
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(circle at 82% 18%, rgba(126,63,199,.18), transparent 28%),
+    linear-gradient(135deg,#161427 0%,#211a36 55%,#2c2145 100%);
+    padding:88px 0 98px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:54px 54px;opacity:.14}
+  .hero::after{content:"";position:absolute;right:-110px;top:-90px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:34px;align-items:end}
+  .hero-copy{max-width:720px}
+  .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.82);margin-bottom:18px}
+  .hero-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#c084fc}
+  .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,5.2vw,66px);line-height:.98;letter-spacing:1.4px;color:#fff;margin-bottom:18px}
+  .hero-sub{max-width:580px;font-size:16px;color:rgba(255,255,255,.76);line-height:1.7;margin-bottom:28px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary,.btn-secondary,.btn-light{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:14px 24px;font-size:14px;font-weight:800;transition:all .2s}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--green-dark)}
+  .btn-secondary{border:1px solid rgba(255,255,255,.18);color:#fff;background:rgba(255,255,255,.04)}
+  .btn-secondary:hover{background:rgba(255,255,255,.08)}
+  .hero-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:18px;padding:24px}
+  .hero-panel h3{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:18px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hero-stat{background:rgba(255,255,255,.05);border-radius:14px;padding:18px}
+  .hero-stat strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1;color:#fff;letter-spacing:1.2px;margin-bottom:8px}
+  .hero-stat span{font-size:13px;line-height:1.5;color:rgba(255,255,255,.72)}
+
+  .contacts-quick{margin-top:-42px;position:relative;z-index:2}
+  .contacts-quick-inner{display:grid;grid-template-columns:1.2fr .9fr .9fr .9fr;gap:16px}
+  .quick-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .quick-card small{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+  .quick-card strong{display:block;font-size:16px;line-height:1.45;color:var(--text)}
+  .quick-card a{font-weight:800;color:var(--green-dark)}
+  .quick-card a:hover{text-decoration:underline}
+
+  .section{padding:40px 0}
+  .section.alt{background:var(--white)}
+  .section.tint{background:#f3eef9}
+  .section-head{max-width:760px;margin-bottom:32px}
+  .section-label{display:inline-block;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:var(--green-pale);border:1px solid rgba(126,63,199,.12);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark)}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,48px);line-height:1.02;letter-spacing:1.3px;color:var(--text);margin-bottom:12px}
+  .section-sub{font-size:15px;color:var(--text-muted);line-height:1.75}
+
+  .intro-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:30px;align-items:start}
+  .intro-copy{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+  .intro-copy p{font-size:15px;color:var(--text-muted);line-height:1.8}
+  .intro-copy p + p{margin-top:16px}
+  .intro-aside{display:grid;gap:18px}
+  .intro-box{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+  .intro-list{display:grid;gap:12px}
+  .intro-list li{list-style:none;display:flex;gap:10px;color:var(--text);font-size:14px}
+  .intro-list li::before{content:"•";color:var(--green-dark);font-weight:900}
+  .metric-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .metric{background:linear-gradient(135deg,#6f3bb4,#8751ca);color:#fff;border-radius:16px;padding:18px}
+  .metric strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;letter-spacing:1px;margin-bottom:6px}
+  .metric span{font-size:12px;line-height:1.45;color:rgba(255,255,255,.8)}
+
+  .equipment-grid,.services-grid,.process-grid,.brand-grid{display:grid;gap:18px}
+  .equipment-grid{grid-template-columns:repeat(3,1fr)}
+  .equipment-card,.service-card,.process-card,.brand-card,.contact-card,.form-card{background:var(--white);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+  .equipment-card{padding:24px}
+  .equipment-card small{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--green-dark);margin-bottom:10px}
+  .equipment-card h3{font-size:18px;line-height:1.35;margin-bottom:10px}
+  .equipment-card ul{list-style:none;display:grid;gap:8px}
+  .equipment-card li{font-size:14px;color:var(--text-muted)}
+
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .service-card{padding:24px}
+  .service-card h3{font-size:18px;margin-bottom:10px}
+  .service-card p{font-size:14px;color:var(--text-muted)}
+
+  .process-grid{grid-template-columns:repeat(4,1fr)}
+  .process-card{padding:22px}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--green-pale);color:var(--green-dark);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:16px}
+  .process-card h3{font-size:17px;margin-bottom:8px}
+  .process-card p{font-size:14px;color:var(--text-muted)}
+
+  .brands-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .brand-card{padding:24px}
+  .brand-card h3{font-size:17px;margin-bottom:8px}
+  .brand-card p{font-size:14px;color:var(--text-muted);margin-bottom:14px}
+  .brand-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .brand-tags span{padding:6px 10px;border-radius:999px;background:var(--green-pale);color:var(--green);font-size:12px;font-weight:700}
+
+  .contacts-section{padding:82px 0;background:linear-gradient(135deg,#171426,#251d39)}
+  .contacts-inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);gap:26px;align-items:start}
+  .contacts-section .section-label{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.82)}
+  .contacts-section .section-title{color:#fff}
+  .contacts-section .section-sub{color:rgba(255,255,255,.72)}
+  .contact-list{display:grid;gap:16px;margin-top:26px}
+  .contact-card{padding:20px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);box-shadow:none}
+  .contact-card small{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.52);margin-bottom:7px}
+  .contact-card strong,.contact-card a{font-size:17px;font-weight:800;color:#fff}
+  .contact-card p{font-size:14px;color:rgba(255,255,255,.72)}
+
+  .form-card{padding:28px}
+  .form-card h3{font-size:24px;margin-bottom:8px;color:var(--green-dark)}
+  .form-card p{font-size:14px;color:var(--text-muted);margin-bottom:20px}
+  .form-grid{display:grid;gap:14px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-group label{display:block;font-size:12px;font-weight:800;letter-spacing:.4px;margin-bottom:8px;color:var(--text)}
+  .form-group input,.form-group select,.form-group textarea{
+    width:100%;border:1px solid var(--border);border-radius:12px;background:#fcfbfe;padding:14px 15px;font:500 14px 'Manrope',sans-serif;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s
+  }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green-soft);box-shadow:0 0 0 4px rgba(163,102,224,.12)}
+  .form-group textarea{min-height:132px;resize:vertical}
+  .btn-submit{border:none;border-radius:12px;background:var(--green);color:#fff;padding:15px 22px;font:800 14px 'Manrope',sans-serif;cursor:pointer;transition:background .2s}
+  .btn-submit:hover{background:var(--green-dark)}
+
+  footer{background:#0d0d1a;color:rgba(255,255,255,.55);padding:34px 24px;font-size:13px}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .footer-links{display:flex;gap:22px;flex-wrap:wrap}
+  .footer-links a{color:rgba(255,255,255,.55)}
+  .footer-links a:hover{color:#fff}
+
+  .wa-float{position:fixed;right:28px;bottom:28px;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(37,211,102,.35);z-index:99}
+  .wa-float svg{width:28px;height:28px}
+
+  @media(max-width:1040px){
+    .hero-inner,.intro-grid,.contacts-inner{grid-template-columns:1fr}
+    .contacts-quick-inner,.equipment-grid,.process-grid{grid-template-columns:1fr 1fr}
+    .brands-wrap,.services-grid{grid-template-columns:1fr}
+  }
+
+  @media(max-width:760px){
+    .header-top{display:none}
+    nav{display:none}
+    .header-main{height:auto;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+    .header-cta{width:100%;text-align:center}
+    .breadcrumb{padding-top:10px;padding-bottom:10px;font-size:12px;flex-wrap:wrap}
+    .contacts-quick-inner,.equipment-grid,.process-grid,.metric-strip,.form-row{grid-template-columns:1fr}
+    .hero{padding:72px 0 82px}
+    .hero-inner,.hero-copy,.hero-panel{min-width:0}
+    .hero h1{font-size:clamp(28px,9.4vw,40px);letter-spacing:.4px;line-height:1}
+    .hero-sub{font-size:15px;line-height:1.65;margin-bottom:22px;max-width:100%;overflow-wrap:anywhere}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .btn-primary,.btn-secondary{width:100%;white-space:normal;text-align:center}
+    .contacts-quick{margin-top:-24px}
+    .hero-panel{padding:20px}
+    .hero-stats{grid-template-columns:1fr}
+    .quick-card,.intro-copy,.intro-box,.equipment-card,.service-card,.process-card,.brand-card,.form-card{padding:20px}
+  }
+  @media(max-width:560px){
+    .logo-text span:first-child{font-size:20px}
+    .logo-text span:last-child{font-size:8px}
+    .section{padding:36px 0}
+    .section-title{font-size:34px}
+    .section-sub{font-size:15px;line-height:1.6}
+    .hero-kicker,.section-label{max-width:100%;overflow-wrap:anywhere}
+    .contacts-inner{gap:18px}
+  }
+
+  /* Lead modal + form states */
+  .stolab-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+  .lead-form-status{font-size:13px;font-weight:700;margin-top:12px;min-height:20px;color:var(--text-muted, #6b7280)}
+  .lead-form-status.is-success{color:#16a34a}
+  .lead-form-status.is-error{color:#dc2626}
+  .lead-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+  .lead-modal.is-open{display:flex}
+  .lead-modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(4px)}
+  .lead-modal-card{position:relative;width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid rgba(126,63,199,.14);border-radius:22px;box-shadow:0 28px 90px rgba(15,23,42,.32);padding:28px}
+  .lead-modal-close{position:absolute;right:14px;top:12px;width:36px;height:36px;border:none;border-radius:50%;background:#f4f0fa;color:#5f4f74;font-size:22px;line-height:1;cursor:pointer}
+  .lead-modal-card h3{font-size:24px;color:var(--green-dark, #6533a3);margin:0 36px 8px 0}
+  .lead-modal-card p{font-size:14px;line-height:1.55;color:var(--text-muted, #6b7280);margin:0 0 18px}
+  .lead-modal-form{display:grid;gap:13px}
+  .lead-modal-form .lead-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .lead-modal-form label{display:block;font-size:12px;font-weight:800;color:var(--text, #171717);margin-bottom:7px}
+  .lead-modal-form input,.lead-modal-form textarea{width:100%;border:1.5px solid var(--border, #e6e0ee);border-radius:12px;padding:13px 14px;font:500 14px 'Manrope',sans-serif;color:var(--text, #171717);outline:none;background:#fff}
+  .lead-modal-form textarea{min-height:108px;resize:vertical}
+  .lead-modal-form input:focus,.lead-modal-form textarea:focus{border-color:var(--green-soft, #9962d8);box-shadow:0 0 0 4px rgba(126,63,199,.12)}
+  .lead-modal-submit{border:none;border-radius:12px;background:var(--green, #7e3fc7);color:#fff;padding:15px 20px;font:800 14px 'Manrope',sans-serif;cursor:pointer;transition:all .2s}
+  .lead-modal-submit:hover{background:var(--green-dark, #6533a3);transform:translateY(-1px)}
+  .lead-modal-submit:disabled,.btn-submit:disabled{opacity:.65;cursor:wait;transform:none!important}
+  @media(max-width:640px){.lead-modal-card{padding:22px}.lead-modal-form .lead-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-top-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        РК, г. Астана, ул. Б. Майлина 8/1, 2 этаж, 203 офис
+      </div>
+      <div class="header-top-contacts">
+        <a href="mailto:service@stolab.kz">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          service@stolab.kz
+        </a>
+        <a href="tel:+77019580013">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +7 701 958 00 13
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">SL</div>
+      <div class="logo-text">
+        <span>STOLAB.KZ</span>
+        <span>Лабораторное оборудование</span>
+      </div>
+    </a>
+    <nav>
+      <a href="catalog/">Каталог</a>
+      <a href="brands.html">Бренды</a>
+      <a href="company.html">О нас</a>
+      <a href="#contacts">Контакты</a>
+      <a href="service.html" class="active">Сервис</a>
+    </nav>
+    <button class="header-cta" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">Оставить заявку</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="index.html">Главная</a>
+  <span class="sep">›</span>
+  <span class="current">Сервис</span>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker">Сервис STOLAB.KZ</div>
+      <h1>СЕРВИС<br>ЛАБОРАТОРНОГО<br>ОБОРУДОВАНИЯ</h1>
+      <p class="hero-sub">Диагностика, ремонт и плановое обслуживание лабораторного оборудования по Казахстану с выездом инженера.</p>
+      <div class="hero-actions">
+        <a href="#contacts" class="btn-primary">Подать заявку</a>
+        <a href="https://wa.me/77007480010" class="btn-secondary">WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <h3>Ключевые ориентиры</h3>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>24ч</strong>
+          <span>Первичный ответ по заявке</span>
+        </div>
+        <div class="hero-stat">
+          <strong>500+</strong>
+          <span>Единиц оборудования в сервисной практике</span>
+        </div>
+        <div class="hero-stat">
+          <strong>10+</strong>
+          <span>Лет работы с лабораторным оборудованием</span>
+        </div>
+        <div class="hero-stat">
+          <span>Выезд инженера, плановое ТО и сопровождение после ремонта</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts-quick">
+  <div class="contacts-quick-inner">
+    <div class="quick-card">
+      <small>Адрес</small>
+      <strong>Астана, ул. Б. Майлина 8/1, 2 этаж, 203 офис</strong>
+    </div>
+    <div class="quick-card">
+      <small>Телефон</small>
+      <a href="tel:+77019580013">+7 701 958 00 13</a>
+    </div>
+    <div class="quick-card">
+      <small>Email</small>
+      <a href="mailto:service@stolab.kz">service@stolab.kz</a>
+    </div>
+    <div class="quick-card">
+      <small>Мессенджер</small>
+      <a href="https://wa.me/77007480010">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">О сервисе</div>
+      <h2 class="section-title">ОБСЛУЖИВАНИЕ И РЕМОНТ ПО КАЗАХСТАНУ</h2>
+      <p class="section-sub">Понятный сервисный процесс, быстрые контакты и аккуратная поддержка оборудования.</p>
+    </div>
+    <div class="intro-grid">
+      <div class="intro-copy">
+        <p>Берём в работу лабораторное и аналитическое оборудование: диагностику, ремонт, запуск и плановое ТО.</p>
+        <p>Работаем как по разовым обращениям, так и по регулярному сопровождению.</p>
+      </div>
+      <div class="intro-aside">
+        <div class="intro-box">
+          <div class="section-label" style="margin-bottom:14px">Включено</div>
+          <ul class="intro-list">
+            <li>Диагностика неисправностей и оценка состояния оборудования</li>
+            <li>Ремонт, замена узлов и настройка после восстановления</li>
+            <li>Плановое ТО, калибровка и рекомендации по эксплуатации</li>
+            <li>Выезд сервис-инженера в регионы Казахстана</li>
+          </ul>
+        </div>
+        <div class="metric-strip">
+          <div class="metric">
+            <strong>1-3</strong>
+            <span>дня на обработку заявки</span>
+          </div>
+          <div class="metric">
+            <strong>On-site</strong>
+            <span>выезд инженера на площадку клиента</span>
+          </div>
+          <div class="metric">
+            <strong>ТО</strong>
+            <span>договоры сервисного обслуживания</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section tint">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Услуги</div>
+      <h2 class="section-title">КАКОЙ СЕРВИС МЫ ОКАЗЫВАЕМ</h2>
+      <p class="section-sub">Основные сервисные задачи без лишних деталей.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Диагностика и консультация</h3>
+        <p>Проверяем прибор и определяем оптимальный план работ.</p>
+      </div>
+      <div class="service-card">
+        <h3>Ремонт и замена узлов</h3>
+        <p>Меняем неисправные узлы и проводим контрольную проверку.</p>
+      </div>
+      <div class="service-card">
+        <h3>Плановое ТО</h3>
+        <p>Проводим регламентные работы, чистку и профилактику.</p>
+      </div>
+      <div class="service-card">
+        <h3>Калибровка и запуск</h3>
+        <p>Настраиваем оборудование и вводим его в работу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Процесс</div>
+      <h2 class="section-title">КАК СТРОИТСЯ РАБОТА</h2>
+      <p class="section-sub">Четыре коротких этапа от заявки до результата.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="step-num">01</div>
+        <h3>Заявка</h3>
+        <p>Принимаем обращение и уточняем задачу.</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">02</div>
+        <h3>Диагностика</h3>
+        <p>Осматриваем оборудование и определяем причину неисправности.</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">03</div>
+        <h3>Согласование</h3>
+        <p>Согласовываем объём работ, сроки и стоимость.</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">04</div>
+        <h3>Результат</h3>
+        <p>Выполняем работы и передаём рекомендации.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="contacts-section" id="contacts">
+  <div class="contacts-inner">
+    <div>
+      <div class="section-label">Контакты</div>
+      <h2 class="section-title">ОСТАВЬТЕ ЗАЯВКУ НА СЕРВИС</h2>
+      <p class="section-sub">Опишите задачу, и мы свяжемся с вами для уточнения деталей.</p>
+      <div class="contact-list">
+        <div class="contact-card">
+          <small>Телефон</small>
+          <a href="tel:+77019580013">+7 701 958 00 13</a>
+        </div>
+        <div class="contact-card">
+          <small>Email</small>
+          <a href="mailto:service@stolab.kz">service@stolab.kz</a>
+        </div>
+        <div class="contact-card">
+          <small>WhatsApp</small>
+          <a href="https://wa.me/77007480010">Написать в мессенджер</a>
+        </div>
+        <div class="contact-card">
+          <small>Локация</small>
+          <p>Астана, с выездом по регионам Казахстана</p>
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3>Заявка на сервис</h3>
+      <p>Короткая форма для сервисного запроса.</p>
+      <form class="form-grid js-lead-form" data-lead-form action="lead-submit.php" method="post">
+        <input type="hidden" name="form_type" value="service">
+        <input type="hidden" name="page_title" value="">
+        <input type="hidden" name="page_url" value="">
+        <input type="hidden" name="referrer" value="">
+        <input type="hidden" name="user_agent" value="">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Имя *</label>
+            <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label>Телефон *</label>
+            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="email@company.kz" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label>Компания</label>
+            <input type="text" name="company" placeholder="Название организации" autocomplete="organization">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Тип оборудования</label>
+          <select name="equipment_type">
+            <option value="" disabled selected>Выберите тип оборудования</option>
+            <option>Спектрофотометр</option>
+            <option>Хроматограф</option>
+            <option>Термоциклер</option>
+            <option>Центрифуга</option>
+            <option>Весы</option>
+            <option>Ламинарный бокс</option>
+            <option>Автоклав</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Описание задачи</label>
+          <textarea name="message" placeholder="Опишите неисправность, модель прибора или нужный вид работ"></textarea>
+        </div>
+        <input type="text" name="website" class="stolab-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn-submit" type="submit">Отправить заявку</button>
+        <div class="lead-form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2024 STOLAB.KZ — Сервис лабораторного оборудования</div>
+    <div class="footer-links">
+      <a href="index.html">Главная</a>
+      <a href="company.html">О компании</a>
+      <a href="brands.html">Бренды</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/77007480010" class="wa-float" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Lead modal -->
+<div class="lead-modal" id="leadModal" aria-hidden="true">
+  <div class="lead-modal-backdrop" data-lead-close></div>
+  <div class="lead-modal-card" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <button class="lead-modal-close" type="button" data-lead-close aria-label="Закрыть">×</button>
+    <h3 id="leadModalTitle">Оставить заявку</h3>
+    <p id="leadModalText">Заполните форму, и мы свяжемся с вами в ближайшее время.</p>
+    <form class="lead-modal-form js-lead-form" data-lead-form action="lead-submit.php" method="post">
+      <input type="hidden" name="form_type" value="request">
+      <input type="hidden" name="product" value="">
+      <input type="hidden" name="page_title" value="">
+      <input type="hidden" name="page_url" value="">
+      <input type="hidden" name="referrer" value="">
+      <input type="hidden" name="user_agent" value="">
+      <div class="lead-row">
+        <div>
+          <label>Имя *</label>
+          <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+        </div>
+        <div>
+          <label>Телефон *</label>
+          <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+        </div>
+      </div>
+      <div class="lead-row">
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" placeholder="email@company.kz" autocomplete="email">
+        </div>
+        <div>
+          <label>Компания</label>
+          <input type="text" name="company" placeholder="Название организации" autocomplete="organization">
+        </div>
+      </div>
+      <div>
+        <label>Комментарий</label>
+        <textarea name="message" placeholder="Что нужно подобрать, поставить или рассчитать?"></textarea>
+      </div>
+      <input type="text" name="website" class="stolab-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="lead-modal-submit" type="submit">Отправить</button>
+      <div class="lead-form-status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script src="assets/js/lead.js"></script>
+</body>
+</html>

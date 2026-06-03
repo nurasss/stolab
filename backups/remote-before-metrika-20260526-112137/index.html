@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STOLAB.KZ — Лабораторное оборудование и тест-системы в Казахстане</title>
+<meta name="description" content="Официальный дистрибьютор R-Biopharm, Sartorius, Microbiologics в Казахстане. Тест-системы, анализаторы, приборы. Бесплатная доставка по РК, гарантия 12–24 мес.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple:       #76628f;
+    --purple-dark:  #5f4f74;
+    --purple-light: #9a87b1;
+    --purple-pale:  #f2eef6;
+    --accent:       #f97316;
+    --text:         #1a1a2e;
+    --text-muted:   #6b6b80;
+    --border:       #e8e0f5;
+    --white:        #ffffff;
+    --bg:           #fafafa;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+  /* ── HEADER ── */
+  header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(126,63,199,.07)}
+  .h-top{background:#7e3fc7;padding:6px 0;font-size:12px;color:rgba(255,255,255,.85)}
+  .h-top-in{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .h-top a{color:rgba(255,255,255,.85);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s}
+  .h-top a:hover{color:#fff}
+  .h-contacts{display:flex;gap:24px;align-items:center}
+  .h-main{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+  .logo-mark{width:44px;height:44px;background:#7e3fc7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:white;letter-spacing:1px}
+  .logo-text{display:flex;flex-direction:column;line-height:1.1}
+  .logo-text span:first-child{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#7e3fc7}
+  .logo-text span:last-child{font-size:9px;color:var(--text-muted);letter-spacing:.5px;text-transform:uppercase}
+  nav{display:flex;gap:4px;align-items:center}
+  nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--text);padding:8px 14px;border-radius:8px;transition:all .2s;white-space:nowrap}
+  nav a:hover{background:#f3edfb;color:#7e3fc7}
+  nav a.active{background:#7e3fc7;color:white}
+  .h-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .btn-catalog{background:#7e3fc7;color:white;border:none;padding:10px 22px;border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn-catalog:hover{background:#5c2d96}
+  .h-search{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:8px 16px;gap:8px;flex:1;max-width:320px;transition:border-color .2s}
+  .h-search:focus-within{border-color:#a366e0}
+  .h-search input{border:none;background:transparent;font-family:'Manrope',sans-serif;font-size:14px;outline:none;width:100%;color:var(--text)}
+  .h-search input::placeholder{color:var(--text-muted)}
+  .mobile-links{display:none;width:100%;grid-template-columns:repeat(4,1fr);gap:8px}
+  .mobile-links a{background:#f3edfb;color:#7e3fc7;text-decoration:none;text-align:center;padding:10px 8px;border-radius:10px;font-size:12px;font-weight:700;line-height:1.2}
+  .mobile-links a:hover{background:#e8d8fb}
+
+  /* ── HERO ── */
+  .hero{background:
+    linear-gradient(90deg,rgba(10,10,18,.85) 0%,rgba(18,18,30,.78) 34%,rgba(34,29,50,.54) 64%,rgba(34,29,50,.28) 100%),
+    url('assets/hero-lab-bg.png') center center/cover no-repeat;
+    position:relative;overflow:hidden;min-height:680px;display:flex;align-items:center}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 78% 36%,rgba(118,98,143,.24) 0%,transparent 65%),radial-gradient(ellipse 30% 40% at 8% 82%,rgba(154,135,177,.1) 0%,transparent 60%),linear-gradient(180deg,rgba(9,8,15,.14) 0%,rgba(9,8,15,.42) 100%)}
+  /* grid lines */
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+  /* floating orbs */
+  .orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:orb-float 8s ease-in-out infinite}
+  .orb1{width:400px;height:400px;background:rgba(118,98,143,.2);right:-100px;top:-100px;animation-delay:0s}
+  .orb2{width:250px;height:250px;background:rgba(154,135,177,.12);right:200px;bottom:-50px;animation-delay:3s}
+  .orb3{width:150px;height:150px;background:rgba(179,166,196,.16);left:30%;top:50px;animation-delay:5s}
+  @keyframes orb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.05)}}
+
+  .hero-inner{max-width:1280px;margin:0 auto;padding:88px 24px 42px;position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.62fr);gap:42px;align-items:center;width:100%}
+  .hero-copy{max-width:760px;min-width:0;padding-right:0}
+
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.9);padding:6px 14px;border-radius:50px;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:22px}
+  .hero-badge::before{content:'';width:6px;height:6px;background:#4ade80;border-radius:50%;animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .hero h1{font-size:clamp(40px,4.8vw,68px);line-height:1.02;color:white;letter-spacing:-1px;margin-bottom:18px;max-width:720px;font-weight:800}
+  .hero-lead{max-width:700px;font-size:18px;line-height:1.72;color:rgba(255,255,255,.82);margin-bottom:28px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+
+  .btn-primary{background:var(--purple-light);color:white;border:none;padding:15px 30px;border-radius:10px;font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+  .btn-primary:hover{background:var(--purple);transform:translateY(-2px);box-shadow:0 10px 28px rgba(95,79,116,.28)}
+  .btn-outline{background:transparent;color:white;border:1.5px solid rgba(255,255,255,.3);padding:15px 30px;border-radius:10px;font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+  .btn-outline:hover{border-color:white;background:rgba(255,255,255,.09)}
+
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:860px}
+  .hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;backdrop-filter:blur(12px)}
+  .hero-stat strong{display:block;font-size:18px;font-weight:800;color:white;line-height:1.15}
+  .hero-stat span{display:block;font-size:12px;color:rgba(255,255,255,.62);margin-top:4px}
+
+  .hero-side{display:flex;justify-content:flex-end}
+  .hero-glass{width:min(100%,390px);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:28px 26px;backdrop-filter:blur(18px);box-shadow:0 24px 64px rgba(8,10,20,.28)}
+  .hero-glass-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:16px}
+  .hero-glass h3{font-size:28px;line-height:1.08;color:white;margin-bottom:14px}
+  .hero-glass ul{list-style:none;display:grid;gap:12px;margin-bottom:22px}
+  .hero-glass li{display:flex;align-items:flex-start;gap:10px;color:rgba(255,255,255,.82);font-size:15px;line-height:1.5}
+  .hero-glass li::before{content:'✓';flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(74,222,128,.18);border:1px solid rgba(74,222,128,.28);color:#86efac;font-size:12px;font-weight:800;margin-top:1px}
+  .hero-glass .btn-primary{width:100%;justify-content:center}
+
+  /* ── CATEGORIES ── */
+  .cats-section{padding:44px 24px;background:var(--white)}
+  .cats-inner{max-width:1280px;margin:0 auto}
+  .sec-label{display:inline-block;background:var(--purple-pale);color:var(--purple);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:14px;border:1px solid rgba(118,98,143,.15)}
+  .sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,46px);letter-spacing:1.5px;color:var(--text);margin-bottom:10px;line-height:1.1}
+  .sec-sub{font-size:16px;color:var(--text-muted);line-height:1.7;margin-bottom:44px;max-width:540px}
+
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .cat-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px 22px;text-decoration:none;color:inherit;transition:all .3s;position:relative;overflow:hidden;display:block}
+  .cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--purple-light));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .cat-card:hover{border-color:var(--purple-light);box-shadow:0 10px 36px rgba(95,79,116,.13);transform:translateY(-5px)}
+  .cat-card:hover::before{transform:scaleX(1)}
+  .cat-icon{width:56px;height:56px;background:var(--purple-pale);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px;transition:all .3s}
+  .cat-card:hover .cat-icon{background:var(--purple);transform:scale(1.05)}
+  .cat-card h3{font-size:15px;font-weight:800;margin-bottom:8px;color:var(--text);line-height:1.3}
+  .cat-card p{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px}
+  .cat-count{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--purple);background:var(--purple-pale);padding:4px 10px;border-radius:50px}
+  .cat-arrow{position:absolute;bottom:22px;right:22px;font-size:18px;color:var(--purple-light);opacity:0;transform:translateX(-6px);transition:all .3s}
+  .cat-card:hover .cat-arrow{opacity:1;transform:translateX(0)}
+
+  /* ── USP STRIP ── */
+  .usp-strip{background:linear-gradient(135deg,#1a1a2e,#2d1060);padding:50px 24px}
+  .usp-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .usp-item{padding:28px 32px;border-right:1px solid rgba(255,255,255,.08);display:flex;align-items:flex-start;gap:16px}
+  .usp-item:last-child{border-right:none}
+  .usp-icon{width:48px;height:48px;background:rgba(163,102,224,.15);border:1px solid rgba(163,102,224,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .usp-item h4{font-size:14px;font-weight:800;color:white;margin-bottom:6px}
+  .usp-item p{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.6}
+
+  /* ── FEATURED PRODUCTS ── */
+  .products-section{padding:44px 24px;background:var(--bg)}
+  .products-inner{max-width:1280px;margin:0 auto}
+  .tabs{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+  .tab{padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--text-muted);transition:all .2s}
+  .tab.active,.tab:hover{background:var(--purple);color:white;border-color:var(--purple)}
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .prod-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+  .prod-card:hover{box-shadow:0 10px 36px rgba(126,63,199,.12);transform:translateY(-4px);border-color:rgba(126,63,199,.2)}
+  .prod-img{height:160px;background:linear-gradient(135deg,var(--purple-pale),#e0d0f5);display:flex;align-items:center;justify-content:center;font-size:60px;position:relative}
+  .prod-badge{position:absolute;top:12px;left:12px;background:var(--purple);color:white;font-size:10px;font-weight:800;padding:4px 8px;border-radius:50px;letter-spacing:.5px;text-transform:uppercase}
+  .prod-badge.new{background:#16a34a}
+  .prod-badge.hot{background:var(--accent)}
+  .prod-body{padding:18px;flex:1;display:flex;flex-direction:column}
+  .prod-brand{font-size:10px;font-weight:800;color:var(--purple);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+  .prod-card h4{font-size:14px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:8px;flex:1}
+  .prod-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .prod-tag{font-size:11px;background:var(--purple-pale);color:var(--purple);padding:3px 8px;border-radius:50px;font-weight:600}
+  .prod-footer{display:flex;align-items:center;justify-content:space-between}
+  .prod-btn{background:var(--purple);color:white;border:none;padding:8px 16px;border-radius:8px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .prod-btn:hover{background:var(--purple-dark)}
+  .prod-avail{font-size:12px;font-weight:600;color:#16a34a;display:flex;align-items:center;gap:4px}
+  .prod-avail::before{content:'';width:6px;height:6px;border-radius:50%;background:#16a34a;flex-shrink:0}
+
+  /* ── HOW IT WORKS ── */
+  .how-section{padding:44px 24px;background:var(--white)}
+  .how-inner{max-width:1280px;margin:0 auto}
+  .how-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:8px}
+  .how-steps::before{content:'';position:absolute;top:32px;left:calc(10%+16px);right:calc(10%+16px);height:2px;background:linear-gradient(90deg,var(--purple),var(--purple-light));z-index:0}
+  .how-step{padding:0 12px 28px;text-align:center;position:relative}
+  .step-circle{width:64px;height:64px;background:white;border:3px solid var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:24px;position:relative;z-index:1;transition:all .3s;cursor:default}
+  .how-step:hover .step-circle{background:var(--purple);transform:scale(1.1);box-shadow:0 0 0 8px var(--purple-pale)}
+  .how-step h4{font-size:14px;font-weight:800;margin-bottom:8px;color:var(--text)}
+  .how-step p{font-size:12.5px;color:var(--text-muted);line-height:1.55}
+
+  /* ── BRANDS ── */
+  .brands-section{padding:44px 24px;background:var(--bg)}
+  .brands-inner{max-width:1280px;margin:0 auto}
+  .brands-track-wrap{overflow:hidden;position:relative;margin-top:8px}
+  .brands-track-wrap::before,.brands-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:1}
+  .brands-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+  .brands-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+  .brands-track{display:flex;gap:16px;animation:scroll-b 24s linear infinite;width:max-content;padding:12px 0}
+  @keyframes scroll-b{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .brand-chip{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:14px 28px;font-size:13px;font-weight:800;color:var(--text-muted);white-space:nowrap;letter-spacing:.5px;text-transform:uppercase;transition:all .3s;cursor:default}
+  .brand-chip:hover{border-color:var(--purple);color:var(--purple);background:var(--purple-pale)}
+
+  /* ── CTA BANNER ── */
+  .cta-section{padding:44px 24px;background:var(--white)}
+  .cta-inner{max-width:1280px;margin:0 auto}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .cta-card{border-radius:20px;padding:48px 44px;position:relative;overflow:hidden}
+  .cta-card.dark{background:linear-gradient(135deg,#1a1a2e,#2d1060)}
+  .cta-card.purple{background:linear-gradient(135deg,var(--purple),var(--purple-light))}
+  .cta-card::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.08);right:-80px;top:-80px}
+  .cta-card::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.05);right:-20px;top:-20px}
+  .cta-card .cta-icon{font-size:44px;margin-bottom:18px;position:relative;z-index:1}
+  .cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:1px;color:white;margin-bottom:12px;position:relative;z-index:1;line-height:1.1}
+  .cta-card p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:28px;position:relative;z-index:1}
+  .btn-white{background:white;color:var(--purple);border:none;padding:13px 26px;border-radius:10px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;position:relative;z-index:1}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .btn-ghost{background:rgba(255,255,255,.12);color:white;border:1.5px solid rgba(255,255,255,.25);padding:13px 26px;border-radius:10px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;position:relative;z-index:1}
+  .btn-ghost:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}
+
+  /* ── CLIENTS / LOGOS ── */
+  .clients-section{padding:44px 24px;background:var(--purple-pale)}
+  .clients-inner{max-width:1280px;margin:0 auto}
+  .clients-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:8px}
+  .client-logo{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;text-align:center;line-height:1.3;transition:all .3s;cursor:default;min-height:72px}
+  .client-logo:hover{border-color:var(--purple-light);color:var(--purple);box-shadow:0 4px 16px rgba(126,63,199,.1)}
+
+  /* ── BLOG / NEWS ── */
+  .news-section{padding:44px 24px;background:var(--white)}
+  .news-inner{max-width:1280px;margin:0 auto}
+  .news-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+  .news-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .3s;text-decoration:none;color:inherit;display:block}
+  .news-card:hover{box-shadow:0 10px 36px rgba(126,63,199,.1);transform:translateY(-4px)}
+  .news-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,var(--purple-pale),#e0d0f5)}
+  .news-card.featured .news-thumb{height:240px;font-size:72px}
+  .news-body{padding:22px}
+  .news-meta{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .news-cat{background:var(--purple-pale);color:var(--purple);font-size:10px;font-weight:800;padding:3px 8px;border-radius:50px;letter-spacing:.5px;text-transform:uppercase}
+  .news-date{font-size:12px;color:var(--text-muted)}
+  .news-card h4{font-size:15px;font-weight:800;line-height:1.4;margin-bottom:8px;color:var(--text)}
+  .news-card.featured h4{font-size:18px}
+  .news-card p{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+  /* ── CONTACTS STRIP ── */
+  .contacts-strip{background:linear-gradient(135deg,#1a1a2e,#2d1060);padding:60px 24px}
+  .contacts-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .c-item{text-align:center}
+  .c-icon{width:52px;height:52px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px}
+  .c-item small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px}
+  .c-item a,.c-item span{display:block;font-size:15px;font-weight:700;color:white;text-decoration:none;transition:color .2s}
+  .c-item a:hover{color:#c084fc}
+
+  /* ── FOOTER ── */
+  .footer-main{background:#0d0d1a;padding:34px 24px}
+  .footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:0}
+  .footer-bottom{max-width:1280px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(255,255,255,.25)}
+  .footer-bottom a{color:rgba(255,255,255,.25);text-decoration:none}
+  .footer-bottom a:hover{color:rgba(255,255,255,.6)}
+
+  /* WhatsApp */
+  .wa-float{position:fixed;bottom:32px;right:32px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:99;transition:all .3s;animation:float-in .5s ease .5s both}
+  @keyframes float-in{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+  .wa-float:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,.5)}
+
+  /* Animations */
+  .fade-up{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+  .stagger>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+  .stagger.visible>*{opacity:1;transform:translateY(0)}
+  .stagger.visible>*:nth-child(1){transition-delay:.05s}
+  .stagger.visible>*:nth-child(2){transition-delay:.1s}
+  .stagger.visible>*:nth-child(3){transition-delay:.15s}
+  .stagger.visible>*:nth-child(4){transition-delay:.2s}
+  .stagger.visible>*:nth-child(5){transition-delay:.25s}
+  .stagger.visible>*:nth-child(6){transition-delay:.3s}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1024px){
+    .cat-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
+    .cta-grid{grid-template-columns:1fr}
+    .news-grid{grid-template-columns:1fr}
+    .how-steps{grid-template-columns:repeat(3,1fr)}
+    .how-steps::before{display:none}
+    .clients-logos{grid-template-columns:repeat(3,1fr)}
+    .footer-inner{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:768px){
+    .h-top{display:none}
+    .h-main{height:auto;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:14px}
+    .h-right{width:100%}
+    .btn-catalog{width:100%;justify-content:center}
+    .breadcrumb{padding-top:10px;padding-bottom:10px;font-size:12px;flex-wrap:wrap}
+    .hero{min-height:auto}
+    .hero-inner{grid-template-columns:1fr}
+    .hero-inner{padding:56px 24px 60px}
+    .hero-copy,.hero-side{grid-column:auto}
+    .hero-copy{max-width:none}
+    .hero h1{font-size:clamp(34px,8.8vw,48px);letter-spacing:-.8px;line-height:1.04}
+    .hero-lead{font-size:16px;line-height:1.65}
+    .hero-actions{flex-direction:column;align-items:stretch;margin-bottom:28px}
+    .btn-primary,.btn-outline{width:100%;justify-content:center;white-space:normal;text-align:center}
+    .hero-inner > div{min-width:0}
+    .hero-stats{grid-template-columns:1fr;gap:10px}
+    .hero-side{justify-content:stretch}
+    .hero-glass{width:100%;padding:24px 22px}
+    .hero-glass h3{font-size:24px}
+    .usp-inner{grid-template-columns:1fr 1fr}
+    .usp-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+    .usp-item:nth-child(even){padding-left:16px}
+    .contacts-inner{grid-template-columns:1fr 1fr}
+    nav{display:none}
+    .h-search{display:none}
+    .mobile-links{display:grid}
+  }
+  @media(max-width:600px){
+    .h-main,.hero-inner,.cats,.usp,.products,.how,.brands,.cta,.clients,.news,.contacts,footer{padding-left:0;padding-right:0}
+    .logo-text span:first-child{font-size:20px}
+    .logo-text span:last-child{font-size:8px}
+    .hero{padding:0}
+    .hero-inner{padding:48px 20px 54px}
+    .hero-badge{font-size:11px;padding:6px 12px}
+    .hero-badge{max-width:100%;overflow-wrap:anywhere}
+    .sec-title{font-size:34px}
+    .sec-sub{font-size:15px;line-height:1.6;margin-bottom:28px}
+    .cat-card,.prod-card,.step,.news-card,.contact-card{padding:20px}
+    .cta-card{padding:28px 24px}
+    .cta-card h3{font-size:28px;line-height:1.02;letter-spacing:.5px}
+    .cat-grid,.prod-grid,.usp-inner,.clients-logos,.contacts-inner,.how-steps{grid-template-columns:1fr}
+    .mobile-links{grid-template-columns:1fr 1fr}
+  }
+
+  /* Lead modal + form states */
+  .stolab-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+  .lead-form-status{font-size:13px;font-weight:700;margin-top:12px;min-height:20px;color:var(--text-muted, #6b7280)}
+  .lead-form-status.is-success{color:#16a34a}
+  .lead-form-status.is-error{color:#dc2626}
+  .lead-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+  .lead-modal.is-open{display:flex}
+  .lead-modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(4px)}
+  .lead-modal-card{position:relative;width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid rgba(126,63,199,.14);border-radius:22px;box-shadow:0 28px 90px rgba(15,23,42,.32);padding:28px}
+  .lead-modal-close{position:absolute;right:14px;top:12px;width:36px;height:36px;border:none;border-radius:50%;background:#f4f0fa;color:#5f4f74;font-size:22px;line-height:1;cursor:pointer}
+  .lead-modal-card h3{font-size:24px;color:var(--purple, #5f4f74);margin:0 36px 8px 0}
+  .lead-modal-card p{font-size:14px;line-height:1.55;color:var(--text-muted, #6b7280);margin:0 0 18px}
+  .lead-modal-form{display:grid;gap:13px}
+  .lead-modal-form .lead-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .lead-modal-form label{display:block;font-size:12px;font-weight:800;color:var(--text, #171717);margin-bottom:7px}
+  .lead-modal-form input,.lead-modal-form textarea{width:100%;border:1.5px solid var(--border, #e6e0ee);border-radius:12px;padding:13px 14px;font:500 14px 'Manrope',sans-serif;color:var(--text, #171717);outline:none;background:#fff}
+  .lead-modal-form textarea{min-height:108px;resize:vertical}
+  .lead-modal-form input:focus,.lead-modal-form textarea:focus{border-color:var(--purple-light, #7e3fc7);box-shadow:0 0 0 4px rgba(126,63,199,.12)}
+  .lead-modal-submit{border:none;border-radius:12px;background:var(--purple-light, #7e3fc7);color:#fff;padding:15px 20px;font:800 14px 'Manrope',sans-serif;cursor:pointer;transition:all .2s}
+  .lead-modal-submit:hover{background:var(--purple, #5f4f74);transform:translateY(-1px)}
+  .lead-modal-submit:disabled,.btn-submit:disabled{opacity:.65;cursor:wait;transform:none!important}
+  @media(max-width:640px){.lead-modal-card{padding:22px}.lead-modal-form .lead-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="h-top">
+    <div class="h-top-in">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        РК, г. Астана, ул. Б. Майлина 8/1, 2 этаж, 203 офис
+      </div>
+      <div class="h-contacts">
+        <a href="mailto:order@stolab.kz">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          order@stolab.kz
+        </a>
+        <a href="tel:+77019580013">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +7 701 958 00 13
+        </a>
+        <a href="https://wa.me/77007480010" style="color:#4ade80!important">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="h-main">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">SL</div>
+      <div class="logo-text">
+        <span>STOLAB.KZ</span>
+        <span>Лабораторное оборудование</span>
+      </div>
+    </a>
+    <div class="h-search">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#a366e0" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Поиск по каталогу...">
+    </div>
+    <nav>
+      <a href="catalog/" class="active">Каталог</a>
+      <a href="brands.html">Бренды</a>
+      <a href="company.html">О нас</a>
+      <a href="#contacts">Контакты</a>
+      <a href="service.html">Сервис</a>
+    </nav>
+    <div class="h-right">
+      <a href="catalog/" class="btn-catalog">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        Весь каталог
+      </a>
+    </div>
+    <div class="mobile-links">
+      <a href="brands.html">Бренды</a>
+      <a href="company.html">О нас</a>
+      <a href="service.html">Сервис</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge">Официальный дистрибьютор · Казахстан</div>
+      <h1>Комплексное оснащение лабораторий под ключ</h1>
+      <p class="hero-lead">
+        Поставляем приборы, реагенты и расходные материалы. Подбираем оборудование, рассчитываем проект, обучаем персонал и обеспечиваем сервис по всему Казахстану.
+      </p>
+      <div class="hero-actions">
+        <a href="catalog/" class="btn-primary">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          Перейти в каталог
+        </a>
+        <a href="#contacts" class="btn-outline">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          Запросить КП
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>10+ лет опыта</strong>
+          <span>Оснащаем лаборатории с 2015 года</span>
+        </div>
+        <div class="hero-stat">
+          <strong>3000+ позиций</strong>
+          <span>Оборудование, тесты и расходные материалы</span>
+        </div>
+        <div class="hero-stat">
+          <strong>Гарантийный сервис</strong>
+          <span>Обучение, запуск и сопровождение</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-glass">
+        <div class="hero-glass-kicker">Быстрый старт</div>
+        <h3>Подбор оборудования за 1 день</h3>
+        <ul>
+          <li>Более 3000 позиций в каталоге</li>
+          <li>Поставка по всему Казахстану</li>
+          <li>Обучение и сервисное сопровождение</li>
+        </ul>
+        <a href="#contacts" class="btn-primary">Получить КП</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USP STRIP -->
+<div class="usp-strip">
+  <div class="usp-inner">
+    <div class="usp-item">
+      <div class="usp-icon">🚚</div>
+      <div>
+        <h4>Бесплатная доставка по РК</h4>
+        <p>Доставляем по Казахстану и подключаем оборудование на месте.</p>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-icon">✅</div>
+      <div>
+        <h4>Только оригинальная продукция</h4>
+        <p>Прямые поставки с сертификатами и полным комплектом документов.</p>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-icon">🛡️</div>
+      <div>
+        <h4>Гарантия 12–24 месяца</h4>
+        <p>Официальная гарантия и собственный сервисный центр в Астане.</p>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-icon">📋</div>
+      <div>
+        <h4>Работаем по госзакупкам</h4>
+        <p>Работаем с тендерами и помогаем подготовить ТЗ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="cats-section">
+  <div class="cats-inner">
+    <div class="fade-up">
+      <div class="sec-label">Каталог</div>
+      <h2 class="sec-title">НАПРАВЛЕНИЯ ПОСТАВОК</h2>
+      <p class="sec-sub">Оборудование и расходники для ключевых задач лаборатории.</p>
+    </div>
+    <div class="cat-grid stagger">
+      <a href="catalog/#section-food" class="cat-card">
+        <div class="cat-icon">🧪</div>
+        <h3>Пищевая безопасность и аналитика</h3>
+        <p>Тест-системы на аллергены, антибиотики, ГМО и микотоксины.</p>
+        <div class="cat-count">🗂 8 подкатегорий</div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="catalog/#section-lab" class="cat-card">
+        <div class="cat-icon">🔬</div>
+        <h3>Лабораторные приборы и оборудование</h3>
+        <p>Спектрофотометры, термоциклеры, весы, центрифуги и системы водоочистки.</p>
+        <div class="cat-count">🗂 15 подкатегорий</div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="catalog/#section-med" class="cat-card">
+        <div class="cat-icon">🏥</div>
+        <h3>Медицина и диагностика</h3>
+        <p>Анализаторы, микроскопы, ИФА-решения и экспресс-тесты.</p>
+        <div class="cat-count">🗂 9 подкатегорий</div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="catalog/#section-micro" class="cat-card">
+        <div class="cat-icon">🦠</div>
+        <h3>Микробиологический контроль</h3>
+        <p>Фильтрация, среды, подложки и ПЦР-тесты.</p>
+        <div class="cat-count">🗂 14 подкатегорий</div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="catalog/#section-vet" class="cat-card">
+        <div class="cat-icon">🐾</div>
+        <h3>Ветеринария</h3>
+        <p>Экспресс-тесты FASTest для диагностики животных.</p>
+        <div class="cat-count">🗂 1 подкатегория</div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="catalog/#section-ifa" class="cat-card">
+        <div class="cat-icon">🧬</div>
+        <h3>ИФА-наборы и антитела Jonlnbio</h3>
+        <p>Наборы для непрямого, конкурентного и сэндвич-ИФА.</p>
+        <div class="cat-count">🗂 3 подкатегории</div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="catalog/#section-allergy" class="cat-card">
+        <div class="cat-icon">🌿</div>
+        <h3>Аллергодиагностика Sugentech</h3>
+        <p>Решения Sugentech для современной аллергодиагностики.</p>
+        <div class="cat-count">🗂 Подробнее</div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="service.html" class="cat-card" style="background:linear-gradient(135deg,var(--purple-pale),#e0d0f5);border-color:rgba(126,63,199,.2)">
+        <div class="cat-icon" style="background:var(--purple);font-size:26px">⚙️</div>
+        <h3 style="color:var(--purple)">Сервис</h3>
+        <p>Ремонт, калибровка и плановое ТО.</p>
+        <div class="cat-count" style="background:var(--purple);color:white">→ Узнать подробнее</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- BRANDS -->
+<section class="brands-section">
+  <div class="brands-inner">
+    <div class="fade-up" style="text-align:center;margin-bottom:32px">
+      <div class="sec-label">Наши партнёры</div>
+      <h2 class="sec-title">МИРОВЫЕ БРЕНДЫ, КОТОРЫМ ДОВЕРЯЮТ</h2>
+    </div>
+    <div class="brands-track-wrap">
+      <div class="brands-track">
+        <div class="brand-chip">Sartorius</div>
+        <div class="brand-chip">R-Biopharm</div>
+        <div class="brand-chip">Implen</div>
+        <div class="brand-chip">IDEXX</div>
+        <div class="brand-chip">EuroProxima</div>
+        <div class="brand-chip">Kikkoman Biochemifa</div>
+        <div class="brand-chip">TM Media</div>
+        <div class="brand-chip">Microbiologics</div>
+        <div class="brand-chip">SureFast</div>
+        <div class="brand-chip">Sugentech</div>
+        <div class="brand-chip">Actim Oy</div>
+        <div class="brand-chip">Jonlnbio</div>
+        <!-- duplicate -->
+        <div class="brand-chip">Sartorius</div>
+        <div class="brand-chip">R-Biopharm</div>
+        <div class="brand-chip">Implen</div>
+        <div class="brand-chip">IDEXX</div>
+        <div class="brand-chip">EuroProxima</div>
+        <div class="brand-chip">Kikkoman Biochemifa</div>
+        <div class="brand-chip">TM Media</div>
+        <div class="brand-chip">Microbiologics</div>
+        <div class="brand-chip">SureFast</div>
+        <div class="brand-chip">Sugentech</div>
+        <div class="brand-chip">Actim Oy</div>
+        <div class="brand-chip">Jonlnbio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNERS -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-grid">
+      <div class="cta-card dark fade-up">
+        <div class="cta-icon">📋</div>
+        <h3>НУЖНО КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ?</h3>
+        <p>Пришлите список оборудования, и мы подготовим КП в течение суток.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#contacts" class="btn-white">Запросить КП →</a>
+          <a href="https://wa.me/77007480010" class="btn-ghost">WhatsApp</a>
+        </div>
+      </div>
+      <div class="cta-card purple fade-up">
+        <div class="cta-icon">⚙️</div>
+        <h3>РЕМОНТ И СЕРВИС ОБОРУДОВАНИЯ</h3>
+        <p>Диагностика, ремонт и договоры на ТО.</p>
+        <a href="service.html" class="btn-white">Сервисный центр →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACTS STRIP -->
+<div class="contacts-strip" id="contacts">
+  <div class="contacts-inner">
+    <div class="c-item">
+      <div class="c-icon">📞</div>
+      <small>Телефон</small>
+      <a href="tel:+77019580013">+7 701 958 00 13</a>
+    </div>
+    <div class="c-item">
+      <div class="c-icon">✉️</div>
+      <small>Email для заявок</small>
+      <a href="mailto:order@stolab.kz">order@stolab.kz</a>
+    </div>
+    <div class="c-item">
+      <div class="c-icon">💬</div>
+      <small>WhatsApp (прямой)</small>
+      <a href="https://wa.me/77007480010">+7 700 748 00 10</a>
+    </div>
+    <div class="c-item">
+      <div class="c-icon">📍</div>
+      <small>Адрес офиса</small>
+      <span>Астана, ул. Б. Майлина 8/1, оф. 203</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-main">
+  <div class="footer-inner">
+    <div>STOLAB.KZ — лабораторное оборудование в Казахстане</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px">
+      <a href="company.html" style="color:rgba(255,255,255,.5)">О компании</a>
+      <a href="brands.html" style="color:rgba(255,255,255,.5)">Бренды</a>
+      <a href="service.html" style="color:rgba(255,255,255,.5)">Сервис</a>
+      <a href="#contacts" style="color:rgba(255,255,255,.5)">Контакты</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 STOLAB.KZ — Лабораторное оборудование в Казахстане</div>
+    <div style="display:flex;gap:20px">
+      <a href="https://stolab.kz/company/dogovor-oferty/">Договор оферты</a>
+      <a href="https://stolab.kz/company/politika-konfidentsialnosti/">Политика конфиденциальности</a>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/77007480010" class="wa-float" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Scroll animations
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.08});
+  document.querySelectorAll('.fade-up, .stagger').forEach(el => io.observe(el));
+
+  // Tab switcher (visual only)
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+<!-- Lead modal -->
+<div class="lead-modal" id="leadModal" aria-hidden="true">
+  <div class="lead-modal-backdrop" data-lead-close></div>
+  <div class="lead-modal-card" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <button class="lead-modal-close" type="button" data-lead-close aria-label="Закрыть">×</button>
+    <h3 id="leadModalTitle">Оставить заявку</h3>
+    <p id="leadModalText">Заполните форму, и мы свяжемся с вами в ближайшее время.</p>
+    <form class="lead-modal-form js-lead-form" data-lead-form action="lead-submit.php" method="post">
+      <input type="hidden" name="form_type" value="request">
+      <input type="hidden" name="product" value="">
+      <input type="hidden" name="page_title" value="">
+      <input type="hidden" name="page_url" value="">
+      <input type="hidden" name="referrer" value="">
+      <input type="hidden" name="user_agent" value="">
+      <div class="lead-row">
+        <div>
+          <label>Имя *</label>
+          <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+        </div>
+        <div>
+          <label>Телефон *</label>
+          <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+        </div>
+      </div>
+      <div class="lead-row">
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" placeholder="email@company.kz" autocomplete="email">
+        </div>
+        <div>
+          <label>Компания</label>
+          <input type="text" name="company" placeholder="Название организации" autocomplete="organization">
+        </div>
+      </div>
+      <div>
+        <label>Комментарий</label>
+        <textarea name="message" placeholder="Что нужно подобрать, поставить или рассчитать?"></textarea>
+      </div>
+      <input type="text" name="website" class="stolab-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="lead-modal-submit" type="submit">Отправить</button>
+      <div class="lead-form-status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script src="assets/js/lead.js"></script>
+</body>
+</html>
